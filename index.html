@@ -70,7 +70,7 @@
         </label>
         <button id="authSubmit" class="button primary auth-submit" type="submit">Sign in</button>
         <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
-        <button id="resendConfirmation" type="button" hidden style="border:0;background:transparent;color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 0">Resend confirmation email</button>
+        <button id="resendConfirmation" type="button" style="border:0;background:transparent;color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 0">Resend confirmation email</button>
       </form>
 
       <p id="authModeLine" class="auth-mode-line">New to Tulong Together? <button id="authModeToggle" type="button">Create an account</button></p>
@@ -348,8 +348,6 @@ where id = (
     function setMessage(text, isError = false) {
       message.textContent = text;
       message.classList.toggle("error", isError);
-      const resendButton = $("#resendConfirmation");
-      if (resendButton && isError) resendButton.hidden = true;
     }
 
     function setCreateMode(enabled) {
