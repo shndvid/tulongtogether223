@@ -413,7 +413,10 @@ where id = (
       return profile;
     }
 
-    modeToggle.addEventListener("click", () => setCreateMode(!createAccount));
+    modeToggle.addEventListener("click", () => {
+      if (adminLoginMode) return;
+      setCreateMode(!createAccount);
+    });
 
     const configured =
       SUPABASE_URL.startsWith("https://") &&
@@ -445,6 +448,7 @@ where id = (
       let adminLoginMode = false;
       $("#adminModeToggle")?.addEventListener("click", () => {
         adminLoginMode = !adminLoginMode;
+        if (adminLoginMode) setCreateMode(false);
         $("#authTitle").textContent = adminLoginMode ? "Administrator sign in." : "A little help goes a long way.";
         $("#authIntro") && ($("#authIntro").textContent = adminLoginMode ? "Sign in with your approved administrator account." : "Sign in to continue to the community donation website.");
         $("#authSubmit").textContent = adminLoginMode ? "Admin sign in" : (createAccount ? "Create account" : "Sign in");
@@ -531,6 +535,7 @@ where id = (
               throw new Error("Your password must be at least 8 characters long.");
             }
 
+            if (adminLoginMode) throw new Error("Administrator accounts cannot be created from this screen. Please use an approved admin account.");
             const { data, error } = await authClient.auth.signUp({
               email,
               password: pass,
@@ -562,7 +567,12 @@ where id = (
               password: pass
             });
             if (error) throw error;
-            await enterWebsite(data.user);
+            const profile = await enterWebsite(data.user);
+            if (adminLoginMode && profile.role !== "admin") {
+              await authClient.auth.signOut();
+              showLogin("This account is not authorized for administrator access.", true);
+              return;
+            }
           }
         } catch (error) {
           console.error("Tulong Together authentication error:", error);
