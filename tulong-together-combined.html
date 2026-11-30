@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tulong Together — a local community donation center connecting people who want to help with neighbors who need support.">
+  <title>Tulong Together | Local Donation Center</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--green:#315b49;--green-dark:#244638;--green-soft:#e8efe8;--cream:#faf8f1;--paper:#fffefa;--ink:#26352d;--muted:#6c786f;--line:#e2e8df;--gold:#d9ad62;--shadow:0 16px 45px #213d2a12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.site-header{height:82px;padding:0 max(5vw,24px);display:flex;align-items:center;justify-content:space-between;background:#fffefaee;backdrop-filter:blur(12px);position:sticky;top:0;z-index:20;border-bottom:1px solid #e9ede6}.brand{display:flex;align-items:center;gap:11px;color:var(--green-dark);font-weight:600;line-height:1.15}.brand>span:last-child{font-size:18px}.brand strong{font-weight:700}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-family:Georgia,serif;font-size:24px}.main-nav{display:flex;align-items:center;gap:26px;font-size:13px;font-weight:600;color:#536258}.main-nav a:hover,.text-link:hover{color:#a47632}.main-nav .nav-admin{padding:9px 14px;border:1px solid var(--line);border-radius:30px;color:var(--green)}.menu-toggle{display:none;border:0;background:none;color:var(--green);font-size:25px}.hero{min-height:565px;background:var(--cream);padding:85px max(8vw,28px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px;overflow:hidden}.hero-content{max-width:620px}.eyebrow{font-size:10px;letter-spacing:2.5px;font-weight:700;color:#a17b42;margin:0 0 16px}.hero h1,.section-heading h2,.contact-section h2{font:600 clamp(40px,5vw,64px)/1.12 'Playfair Display',serif;letter-spacing:-1.3px;color:var(--green-dark);margin:0}.hero h1 em,.section-heading h2 em,.contact-section h2 em{color:#a67d42;font-weight:500}.hero-copy{font-size:16px;color:var(--muted);max-width:500px;margin:22px 0 28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;padding:12px 19px;font:600 13px 'DM Sans',sans-serif;transition:.2s}.button:hover{transform:translateY(-2px)}.primary{background:var(--green);color:white}.primary:hover{background:var(--green-dark)}.light{border:1px solid #d8dfd5;color:var(--green-dark);background:transparent}.hero-note{margin-top:28px;font-size:12px;color:var(--muted)}.heart{color:#b77a56;margin-right:8px}.hero-art{height:360px;position:relative;display:grid;place-items:center}.sun{position:absolute;width:300px;height:300px;border-radius:50%;background:#e9e6d5;right:10%;top:4%}.art-card{position:relative;width:245px;height:270px;border-radius:120px 120px 24px 24px;background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow);transform:rotate(4deg)}.art-card span{font-size:70px;color:#f2d9a6}.art-card b{font:600 23px 'Playfair Display',serif}.art-card small{opacity:.8;margin-top:8px}.leaf{position:absolute;width:85px;height:145px;background:#b5c7a9;border-radius:100% 0 100% 0;transform:rotate(-35deg)}.leaf-one{left:4%;bottom:12%}.leaf-two{right:4%;top:5%;transform:rotate(35deg) scale(.7);background:#d0b982}.quick-links{display:grid;grid-template-columns:repeat(3,1fr);padding:26px 8%;background:#fff;border-bottom:1px solid var(--line)}.quick-links a{padding:8px 25px;border-right:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;column-gap:12px}.quick-links a:last-child{border:0}.quick-links span{grid-row:span 2;color:#b08a50;font:italic 20px 'Playfair Display',serif}.quick-links b{font-size:14px;color:var(--green-dark)}.quick-links small{font-size:11px;color:var(--muted)}.section{padding:90px max(8vw,28px)}.shaded{background:var(--cream)}.section-heading{max-width:680px;margin-bottom:38px}.section-heading h2,.contact-section h2{font-size:clamp(34px,4vw,48px)}.section-heading>p:last-child{color:var(--muted);margin-top:14px}.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:center}.about-grid p{color:var(--muted)}.about-grid .lead{font-size:18px;color:var(--ink)}.text-link{display:inline-block;color:var(--green);font-size:13px;font-weight:700;margin-top:10px}.about-note{background:var(--green);padding:35px 38px;color:white;border-radius:8px;box-shadow:var(--shadow)}.about-note h3{font:500 27px/1.25 'Playfair Display',serif;margin:0}.about-note p{color:#d9e4dc}.quote-mark{font:70px Georgia;color:#d7b77d;line-height:1}.donation-cards,.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.donation-card,.article-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:25px;box-shadow:0 6px 20px #213d2a08}.card-icon{font-size:29px}.donation-card h3,.article-card h3{color:var(--green-dark);font:600 22px 'Playfair Display',serif;margin:10px 0}.donation-card p,.article-card p{font-size:13px;color:var(--muted);margin-bottom:0}.form-panel{display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;margin-top:32px;padding:30px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}.form-panel h3{font:600 26px 'Playfair Display',serif;color:var(--green-dark);margin:0}.muted,.fine-print{color:var(--muted);font-size:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid label,.admin-form label{display:grid;gap:6px;font-size:12px;font-weight:700;color:#526057}.form-grid input,.form-grid select,.form-grid textarea,.admin-form input,.admin-form textarea{width:100%;padding:11px;border:1px solid #d6dfd5;border-radius:6px;background:#fffefa;color:var(--ink);font:13px 'DM Sans',sans-serif}.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus,.admin-form input:focus{outline:2px solid #b4c9b5;outline-offset:1px}.form-grid .full{grid-column:1/-1}.consent{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted);margin:15px 0}.consent input{margin-top:4px}.form-message{font-size:13px;color:var(--green);min-height:20px}.fine-print{font-size:10px}.schedule-list{display:grid;gap:13px}.schedule-item{display:flex;gap:24px;align-items:center;border:1px solid var(--line);padding:20px;border-radius:8px}.schedule-date{min-width:105px;font-size:10px;letter-spacing:1px;color:#a17b42;font-weight:700}.schedule-item h3{font:600 20px 'Playfair Display',serif;color:var(--green-dark);margin:0}.schedule-item p{font-size:13px;color:var(--muted);margin:4px 0 0}.article-number{font-size:9px;letter-spacing:1.6px;color:#a17b42;font-weight:700}.contact-section{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}.contact-section>div:first-child>p:last-child{color:var(--muted)}.contact-card{padding:26px;background:var(--cream);border:1px solid var(--line);border-radius:9px}.contact-card h3{font:600 23px 'Playfair Display',serif;color:var(--green-dark);margin-top:0}.site-footer{padding:35px 8%;background:#203e31;color:#dbe6dc;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{color:white}.footer-brand small{color:#b9c9bd}.site-footer p{font:italic 17px 'Playfair Display',serif}.site-footer>small{font-size:10px;color:#b9c9bd}.admin-main{min-height:80vh;padding:65px max(6vw,24px);background:var(--cream)}.admin-wrap{max-width:1100px;margin:auto}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:25px}.admin-head h1{font:600 42px 'Playfair Display',serif;color:var(--green-dark);margin:0}.demo-warning{padding:14px 17px;background:#fff1d5;border:1px solid #e8d3a4;border-radius:7px;color:#69501e;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:19px}.stat strong{display:block;font-size:30px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}.admin-columns{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:22px}.admin-panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:22px}.admin-panel h2{font:600 24px 'Playfair Display',serif;color:var(--green-dark);margin:0 0 15px}.admin-list{display:grid;gap:10px}.admin-record{border:1px solid var(--line);border-radius:7px;padding:13px}.admin-record strong{color:var(--green-dark)}.admin-record p{font-size:12px;color:var(--muted);margin:5px 0}.record-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.small-button{border:1px solid var(--line);border-radius:5px;background:white;padding:6px 9px;font:600 11px 'DM Sans',sans-serif;cursor:pointer;color:var(--green)}.small-button:hover{background:var(--green-soft)}.admin-form{display:grid;gap:12px}.admin-form button{justify-self:start}.empty-state{color:var(--muted);font-size:13px}.admin-footer{margin-top:25px;display:flex;gap:12px;flex-wrap:wrap}.danger{color:#963e35;border-color:#e8cbc7}
+.category-fieldset{grid-column:1/-1;min-width:0;margin:0;padding:13px 14px 14px;border:1px solid #d6dfd5;border-radius:6px}.category-fieldset legend{padding:0 6px;font-size:12px;font-weight:700;color:#526057}.category-fieldset legend span{font-weight:400;color:var(--muted)}.category-options{display:flex;gap:10px 20px;flex-wrap:wrap}.category-options label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);cursor:pointer}.category-options input{accent-color:var(--green);width:16px;height:16px;margin:0}.category-fieldset:focus-within{outline:2px solid #b4c9b5;outline-offset:1px}
+@media(max-width:850px){.main-nav{gap:13px}.hero{padding-top:65px;padding-bottom:65px}.form-panel{grid-template-columns:1fr}.admin-columns{grid-template-columns:1fr}}
+@media(max-width:680px){.site-header{height:70px;padding:0 20px}.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:69px;left:0;right:0;background:#fffefa;padding:16px 22px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.main-nav a{padding:11px 4px}.main-nav .nav-admin{margin-top:8px;text-align:center}.hero{grid-template-columns:1fr;padding:65px 25px 40px;gap:10px}.hero-art{height:280px}.sun{width:230px;height:230px}.art-card{width:195px;height:220px}.quick-links{padding:15px 18px;grid-template-columns:1fr}.quick-links a{border-right:0;border-bottom:1px solid var(--line);padding:13px 8px}.quick-links a:last-child{border:0}.section{padding:65px 23px}.about-grid,.contact-section{grid-template-columns:1fr;gap:28px}.donation-cards,.article-grid{grid-template-columns:1fr}.form-panel{padding:21px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.stats{grid-template-columns:1fr}.admin-main{padding:45px 18px}.admin-head h1{font-size:34px}.site-footer{padding:30px 24px;display:grid}.schedule-item{align-items:flex-start;gap:14px}.schedule-date{min-width:80px}}
+
+  
+/* Sign-in screen */
+[hidden]{display:none!important}
+.auth-page{min-height:100vh;min-height:100svh;padding:32px 18px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 12% 15%,#e7eee3 0,transparent 30%),radial-gradient(circle at 88% 85%,#f0e6cf 0,transparent 28%),var(--cream)}
+.auth-brand{margin-bottom:24px}
+.auth-card{width:min(100%,460px);padding:34px;background:#fffefa;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px #213d2a17}
+.auth-card h1{font:600 clamp(30px,6vw,39px)/1.12 'Playfair Display',serif;color:var(--green-dark);margin:0}
+.auth-intro{font-size:13px;color:var(--muted);margin:12px 0 22px}
+.shared-login-note{padding:10px 12px;background:var(--green-soft);border-radius:8px;margin:0 0 19px;color:var(--green-dark);font-size:11px;text-align:center}
+.auth-label{display:grid;gap:6px;margin:0 0 14px;color:#526057;font-size:12px;font-weight:700}
+.auth-label input{width:100%;padding:12px;border:1px solid #d6dfd5;border-radius:7px;background:#fff;color:var(--ink);font:14px 'DM Sans',sans-serif}
+.auth-label input:focus{outline:2px solid #b4c9b5;outline-offset:1px}
+.auth-submit{width:100%;border:0;cursor:pointer;margin-top:5px}
+.auth-submit:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.auth-message{min-height:20px;margin:12px 0 0;font-size:12px;color:var(--green)}
+.auth-message.error{color:#963e35}
+.auth-mode-line,.auth-admin-hint{font-size:12px;text-align:center;color:var(--muted);margin:18px 0 0}
+.auth-mode-line button{border:0;padding:0;background:transparent;color:var(--green);font:700 12px 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.auth-admin-hint{padding:10px;background:var(--green-soft);border-radius:7px}
+.auth-config-notice{margin-top:20px;padding:12px 13px;border:1px solid #ead7a7;border-radius:8px;background:#fff5df;color:#6b521f;font-size:11px;line-height:1.55}
+.auth-security-note{margin:12px 0 0;text-align:center;color:#849087;font-size:10px}
+.auth-copyright{color:#7c877d;font-size:10px;margin:17px 0 0}
+.auth-userbar{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}
+.auth-userbar button{border:1px solid var(--line);border-radius:20px;padding:7px 11px;background:#fffefa;color:var(--green);font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+@media(max-width:850px){.auth-userbar{margin-left:auto;margin-right:12px}}
+@media(max-width:680px){.auth-card{padding:25px 21px}.auth-userbar{gap:6px}.auth-userbar span{display:none}.auth-userbar button{padding:6px 8px}}
+
+  </style>
+</head>
+<body>
+
+  <section id="authGate" class="auth-page" aria-labelledby="authTitle">
+    <div class="auth-brand brand">
+      <span class="brand-mark">T</span>
+      <span>Tulong <strong>Together</strong><small>LOCAL DONATION CENTER</small></span>
+    </div>
+    <div class="auth-card">
+      <p class="eyebrow">WELCOME TO TULONG TOGETHER</p>
+      <h1 id="authTitle">A little help goes a long way.</h1>
+      <p class="auth-intro">Sign in to continue to the community donation website.</p>
+
+      <div class="shared-login-note">One login for everyone. Your account permissions determine which tools you can access.</div>
+
+      <form id="authForm">
+        <div id="authNameField" hidden>
+          <label class="auth-label">Full name
+            <input id="authFullName" name="fullName" type="text" maxlength="100" autocomplete="name" placeholder="Your full name">
+          </label>
+        </div>
+        <label class="auth-label">Email address
+          <input id="authEmail" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label class="auth-label">Password
+          <input id="authPassword" name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+        </label>
+        <button id="authSubmit" class="button primary auth-submit" type="submit">Sign in</button>
+        <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <p id="authModeLine" class="auth-mode-line">New to Tulong Together? <button id="authModeToggle" type="button">Create an account</button></p>
+      <p class="auth-admin-hint">Admins use this same login. The site owner assigns admin access to approved accounts.</p>
+
+      <div id="authConfigNotice" class="auth-config-notice">
+        <strong>Owner setup required:</strong> Add your Supabase Project URL and publishable key in the setup section of this HTML file. In Supabase SQL Editor, also run the profile-table and new-user trigger SQL shown in the setup notes near the bottom of this file. Sign-up cannot finish until both steps are complete.
+      </div>
+      <p class="auth-security-note">Your password is handled by Supabase Authentication. Never share your password or a database service-role key.</p>
+      <details style="margin-top:16px;font-size:11px;color:#6c786f">
+        <summary style="cursor:pointer;font-weight:700">Site owner setup: required Supabase SQL</summary>
+        <p>Run this once in Supabase → SQL Editor. It creates the profile table, gives each new account the regular-user role, and creates a profile automatically when someone registers.</p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5ef;padding:12px;border-radius:7px;font-size:10px;color:#26352d">create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  full_name text,
+  role text not null default 'user'
+    check (role in ('user', 'admin')),
+  created_at timestamptz not null default now()
+);
+
+alter table public.profiles enable row level security;
+
+revoke all on public.profiles from anon;
+grant select on public.profiles to authenticated;
+
+drop policy if exists "Users can read own profile" on public.profiles;
+create policy "Users can read own profile"
+on public.profiles for select to authenticated
+using ((select auth.uid()) = id);
+
+create or replace function public.handle_new_tulong_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, full_name, role)
+  values (
+    new.id,
+    new.raw_user_meta_data ->> 'full_name',
+    'user'
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_tulong_user_created on auth.users;
+create trigger on_tulong_user_created
+after insert on auth.users
+for each row execute function public.handle_new_tulong_user();</pre>
+        <p>After registering your own account, grant admin access from SQL Editor by replacing the email below:</p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5ef;padding:12px;border-radius:7px;font-size:10px;color:#26352d">update public.profiles
+set role = 'admin'
+where id = (
+  select id from auth.users
+  where email = 'your-email@example.com'
+);</pre>
+      </details>
+    </div>
+    <p class="auth-copyright">© <span id="authYear"></span> Tulong Together</p>
+  </section>
+
+  <div id="publicApp" hidden>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Tulong Together home">
+      <span class="brand-mark">T</span>
+      <span>Tulong <strong>Together</strong><small>LOCAL DONATION CENTER</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#donate">Donate</a>
+      <a href="#schedule">Schedule</a><a href="#articles">Articles</a><a href="#contact">Contact</a>
+      <a class="nav-admin" id="adminNavLink" href="#adminDashboard" hidden>Admin dashboard</a>
+    </nav>
+    <div class="auth-userbar">
+      <span id="authCurrentUser"></span>
+      <button id="logoutButton" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">SMALL ACTS. BIGGER TOMORROWS.</p>
+        <h1>Together, we can make <em>kindness</em> go further.</h1>
+        <p class="hero-copy">A community-powered donation center connecting generous hearts with neighbors who need a helping hand.</p>
+        <div class="hero-actions"><a class="button primary" href="#donate">Make a donation</a><a class="button light" href="#about">Learn about us</a></div>
+        <div class="hero-note"><span class="heart">♥</span> Every contribution can make a difference.</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of hands holding a heart" role="img">
+        <div class="sun"></div><div class="art-card"><span>♥</span><b>Give what you can.</b><small>Share what you have.</small></div>
+        <div class="leaf leaf-one"></div><div class="leaf leaf-two"></div>
+      </div>
+    </section>
+
+    <section class="quick-links" aria-label="Ways to help">
+      <a href="#donate"><span>01</span><b>Give essentials</b><small>Share useful items</small></a>
+      <a href="#schedule"><span>02</span><b>Join a drive</b><small>Find an upcoming event</small></a>
+      <a href="#contact"><span>03</span><b>Get involved</b><small>Connect with the team</small></a>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-heading"><p class="eyebrow">WHO WE ARE</p><h2>Kindness is stronger <em>when shared.</em></h2></div>
+      <div class="about-grid">
+        <div><p class="lead">Tulong Together is a community-focused donation initiative built around a simple idea: when we share what we can, we help build a more caring community.</p><p>We welcome useful contributions and work to coordinate them with local community efforts. Whether you have food, clothing, or everyday essentials to share, your generosity matters.</p><a class="text-link" href="#donate">See how to contribute →</a></div>
+        <div class="about-note"><span class="quote-mark">“</span><h3>Helping one another is how communities grow.</h3><p>Every act of generosity starts somewhere — it can start with you.</p></div>
+      </div>
+    </section>
+
+    <section id="donate" class="section shaded">
+      <div class="section-heading"><p class="eyebrow">WAYS TO GIVE</p><h2>Make room for <em>more good.</em></h2><p>Choose one or more categories and tell us what you would like to share.</p></div>
+      <div class="donation-cards">
+        <article class="donation-card"><div class="card-icon">🥫</div><h3>Food</h3><p>Non-perishable food items and unopened pantry essentials.</p></article>
+        <article class="donation-card"><div class="card-icon">👕</div><h3>Clothing</h3><p>Clean, wearable clothing and useful fabric items.</p></article>
+        <article class="donation-card"><div class="card-icon">🧼</div><h3>Daily essentials</h3><p>Unused hygiene supplies and household necessities.</p></article>
+      </div>
+      <div class="form-panel">
+        <div><p class="eyebrow">DONATION OFFER FORM</p><h3>Let’s make your donation count.</h3><p class="muted">Submit an offer for the center to review. This demo stores entries only in this browser.</p></div>
+        <form id="donationForm">
+          <div class="form-grid">
+            <label>Your name<input name="donorName" autocomplete="name" required maxlength="100"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+            <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+            <fieldset class="category-fieldset">
+              <legend>Donation categories <span>(select all that apply)</span></legend>
+              <div class="category-options">
+                <label><input type="checkbox" name="categories" value="Food"> Food</label>
+                <label><input type="checkbox" name="categories" value="Clothing"> Clothing</label>
+                <label><input type="checkbox" name="categories" value="Daily essentials"> Daily essentials</label>
+                <label><input type="checkbox" name="categories" value="Other"> Other</label>
+              </div>
+            </fieldset>
+            <label class="full">What would you like to donate?<textarea name="items" rows="3" required maxlength="1000" placeholder="Describe the items and approximate quantity"></textarea></label>
+            <label>Preferred drop-off date (optional)<input name="preferredDate" type="date"></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" required> I agree that the center may use these details to coordinate this donation.</label>
+          <button class="button primary" type="submit">Submit donation offer</button>
+          <p class="form-message" id="donationMessage" role="status" aria-live="polite"></p>
+          <p class="fine-print">Demo only: do not enter real personal information. Submissions are not sent to the organization or shared across devices.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="schedule" class="section">
+      <div class="section-heading"><p class="eyebrow">GET INVOLVED</p><h2>Good things are <em>on the way.</em></h2><p>Check this space for local donation drives and distribution activities.</p></div>
+      <div id="scheduleList" class="schedule-list"><article class="schedule-item"><span class="schedule-date">COMING SOON</span><div><h3>Community schedule</h3><p>Event dates and locations will be announced here.</p></div></article></div>
+    </section>
+
+    <section id="articles" class="section shaded">
+      <div class="section-heading"><p class="eyebrow">COMMUNITY NOTES</p><h2>Little ways to <em>help more.</em></h2></div>
+      <div class="article-grid">
+        <article class="article-card"><span class="article-number">01 / GIVE THOUGHTFULLY</span><h3>Choose useful, good-condition items</h3><p>Before donating, check that items are clean, safe, complete, and ready to use.</p></article>
+        <article class="article-card"><span class="article-number">02 / REDUCE WASTE</span><h3>Make sharing part of everyday life</h3><p>Passing along useful things can reduce waste and support people in your community.</p></article>
+        <article class="article-card"><span class="article-number">03 / BUILD COMMUNITY</span><h3>Invite others to take part</h3><p>Share verified donation-drive information and encourage thoughtful participation.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div><p class="eyebrow">LET’S CONNECT</p><h2>Have a question or <em>want to help?</em></h2><p>Reach out to coordinate a donation or learn more about community activities.</p></div>
+      <div class="contact-card"><h3>Contact the center</h3><p>Contact details have not been configured yet.</p><p class="muted">Add your official email, phone number, and location before publishing this website.</p><a class="text-link" href="mailto:">Email link — configure address</a></div>
+    </section>
+  </main>
+
+<main class="admin-main" id="adminDashboard" hidden>
+    <div class="admin-wrap">
+      <div class="admin-head"><div><p class="eyebrow">MANAGEMENT PREVIEW</p><h1>Admin dashboard</h1></div><a class="text-link" href="index.html#donate">Open donation form →</a></div>
+      <div class="demo-warning"><strong>Storage note.</strong> This dashboard is shown only to accounts assigned the admin role by the site owner. Donation submissions and schedules on this prototype are still stored in this browser only; connect database tables and row-level security before using real donor information or managing submissions across devices.</div>
+      <div class="stats" id="adminStats"></div>
+      <div class="admin-columns">
+        <section class="admin-panel"><h2>Donation submissions</h2><div class="admin-list" id="donationRecords"></div></section>
+        <section class="admin-panel"><h2>Add a schedule</h2>
+          <form class="admin-form" id="scheduleForm">
+            <label>Event title<input name="title" required maxlength="100" placeholder="Community donation drive"></label>
+            <label>Date<input name="date" type="date" required></label>
+            <label>Location<input name="location" required maxlength="160" placeholder="Venue or community"></label>
+            <label>Details (optional)<textarea name="details" rows="3" maxlength="400" placeholder="Additional information"></textarea></label>
+            <button class="button primary" type="submit">Add schedule</button>
+            <p id="adminNotice" class="form-message" role="status"></p>
+          </form>
+          <h2 style="margin-top:28px">Current schedules</h2><div class="admin-list" id="adminScheduleRecords"></div>
+        </section>
+      </div>
+      <div class="admin-footer"><button class="small-button danger" id="clearDemoData" type="button">Clear all local demo data</button></div>
+    </div>
+  </section>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">T</span><span>Tulong <strong>Together</strong><small>LOCAL DONATION CENTER</small></span></a><p>Giving together. Growing together.</p><small>© <span id="year"></span> Tulong Together.</small></footer>
+  </div><!-- /publicApp -->
+  <script>
+/* Tulong Together — local demo interactions only.
+   This static GitHub Pages version uses Supabase Authentication for sign-in, but
+   donation records still use local browser storage in this prototype. */
+(() => {
+  "use strict";
+  const KEYS = { donations: "tt_demo_donations_v1", schedule: "tt_demo_schedule_v1" };
+  const $ = (s, root = document) => root.querySelector(s);
+  const read = key => { try { const x = JSON.parse(localStorage.getItem(key)); return Array.isArray(x) ? x : []; } catch { return []; } };
+  const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+  const id = () => crypto.randomUUID ? crypto.randomUUID() : `tt-${Date.now()}-${Math.random()}`;
+  const escapeText = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+  const notify = (message, error = false) => {
+    const target = $("#donationMessage") || $("#adminNotice");
+    if (target) { target.textContent = message; target.style.color = error ? "#963e35" : "var(--green)"; }
+  };
+
+  const year = $("#year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  const toggle = $("#menuToggle"), nav = $("#mainNav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      toggle.textContent = open ? "×" : "☰";
+    });
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation"); toggle.textContent = "☰";
+    }));
+  }
+
+  function renderSchedule() {
+    const host = $("#scheduleList");
+    if (!host) return;
+    const rows = read(KEYS.schedule);
+    if (!rows.length) {
+      host.innerHTML = '<article class="schedule-item"><span class="schedule-date">COMING SOON</span><div><h3>Community schedule</h3><p>Event dates and locations will be announced here.</p></div></article>';
+      return;
+    }
+    host.innerHTML = rows.map(row => `<article class="schedule-item"><span class="schedule-date">${escapeText(row.date || "DATE TBA")}</span><div><h3>${escapeText(row.title)}</h3><p>${escapeText(row.location)}${row.details ? " · " + escapeText(row.details) : ""}</p></div></article>`).join("");
+  }
+  renderSchedule();
+
+  const donationForm = $("#donationForm");
+  if (donationForm) donationForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!donationForm.reportValidity()) return;
+    const formData = new FormData(donationForm);
+    const data = Object.fromEntries(formData.entries());
+    const selectedCategories = formData.getAll("categories");
+    if (!selectedCategories.length) { notify("Please select at least one donation category.", true); return; }
+    if (!data.consent) { notify("Please confirm the consent checkbox.", true); return; }
+    const records = read(KEYS.donations);
+    records.unshift({
+      id: id(), donorName: data.donorName.trim(), email: data.email.trim(),
+      phone: (data.phone || "").trim(), category: selectedCategories.join(", "), categories: selectedCategories,
+      items: data.items.trim(), preferredDate: data.preferredDate || "",
+      status: "Pending", createdAt: new Date().toISOString()
+    });
+    save(KEYS.donations, records);
+    donationForm.reset();
+    notify("Thank you! Your demo donation offer has been saved in this browser.");
+  });
+
+  // Admin demo page
+  if ($("#adminDashboard")) {
+    const list = $("#donationRecords"), stats = $("#adminStats"), scheduleAdmin = $("#adminScheduleRecords");
+    function renderAdmin() {
+      const donations = read(KEYS.donations);
+      stats.innerHTML = [
+        ["Total submissions", donations.length],
+        ["Pending", donations.filter(x => x.status === "Pending").length],
+        ["Approved", donations.filter(x => x.status === "Approved").length]
+      ].map(([label, value]) => `<div class="stat"><strong>${value}</strong><span>${label}</span></div>`).join("");
+
+      list.innerHTML = donations.length ? donations.map(row => `
+        <article class="admin-record">
+          <strong>${escapeText(row.donorName)} · ${escapeText(row.category)}</strong>
+          <p>${escapeText(row.items)}</p>
+          <p>${escapeText(row.email)}${row.phone ? " · " + escapeText(row.phone) : ""}</p>
+          <p>Status: <b>${escapeText(row.status)}</b>${row.preferredDate ? " · Preferred date: " + escapeText(row.preferredDate) : ""}</p>
+          <div class="record-actions">
+            <button class="small-button" data-status="Approved" data-id="${escapeText(row.id)}">Approve</button>
+            <button class="small-button" data-status="Rejected" data-id="${escapeText(row.id)}">Reject</button>
+            <button class="small-button" data-status="Pending" data-id="${escapeText(row.id)}">Set pending</button>
+          </div>
+        </article>`).join("") : '<p class="empty-state">No submissions yet. Demo submissions from the Donate page will appear here in this browser.</p>';
+
+      const schedules = read(KEYS.schedule);
+      scheduleAdmin.innerHTML = schedules.length ? schedules.map(row => `
+        <article class="admin-record"><strong>${escapeText(row.title)}</strong>
+          <p>${escapeText(row.date)} · ${escapeText(row.location)}</p>
+          <p>${escapeText(row.details || "")}</p>
+          <button class="small-button danger" data-remove="${escapeText(row.id)}">Delete schedule</button>
+        </article>`).join("") : '<p class="empty-state">No schedules added yet.</p>';
+    }
+    list.addEventListener("click", event => {
+      const button = event.target.closest("button[data-status]");
+      if (!button) return;
+      const rows = read(KEYS.donations), record = rows.find(row => row.id === button.dataset.id);
+      if (!record) return;
+      record.status = button.dataset.status; save(KEYS.donations, rows); renderAdmin();
+    });
+    scheduleAdmin.addEventListener("click", event => {
+      const button = event.target.closest("button[data-remove]");
+      if (!button) return;
+      save(KEYS.schedule, read(KEYS.schedule).filter(row => row.id !== button.dataset.remove));
+      renderAdmin(); renderSchedule();
+    });
+    const scheduleForm = $("#scheduleForm");
+    scheduleForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!scheduleForm.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(scheduleForm).entries());
+      const rows = read(KEYS.schedule);
+      rows.push({ id: id(), title: data.title.trim(), date: data.date, location: data.location.trim(), details: (data.details || "").trim() });
+      save(KEYS.schedule, rows); scheduleForm.reset(); renderAdmin();
+      notify("Schedule added. It will appear on the main website in this browser.");
+    });
+    $("#clearDemoData").addEventListener("click", () => {
+      if (!confirm("Delete all demo donation submissions and schedules saved in this browser?")) return;
+      localStorage.removeItem(KEYS.donations); localStorage.removeItem(KEYS.schedule);
+      renderAdmin(); notify("Demo data cleared.");
+    });
+    renderAdmin();
+  }
+})();
+  </script>
+
+  <!-- Supabase JS v2 is used for real email/password authentication. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (() => {
+    "use strict";
+
+    // OWNER SETUP: Replace these with values from Supabase Dashboard >
+    // Project Settings > API. Use only the publishable/anon key here.
+    // NEVER put a service-role key in a public HTML file.
+     const SUPABASE_URL = "https://cyapubqisjkpboebzone.supabase.co";
+
+       const SUPABASE_ANON_KEY = "sb_publishable_o2pR00qAbe3s24gDXtdS0w_s5Xr0FIQ";
+    const $ = selector => document.querySelector(selector);
+    const gate = $("#authGate");
+    const app = $("#publicApp");
+    const form = $("#authForm");
+    const message = $("#authMessage");
+    const submit = $("#authSubmit");
+    const nameField = $("#authNameField");
+    const fullName = $("#authFullName");
+    const password = $("#authPassword");
+    const modeLine = $("#authModeLine");
+    const modeToggle = $("#authModeToggle");
+    const configNotice = $("#authConfigNotice");
+    const year = $("#authYear");
+
+    if (year) year.textContent = String(new Date().getFullYear());
+
+    let createAccount = false;
+    let authClient = null;
+
+    function setMessage(text, isError = false) {
+      message.textContent = text;
+      message.classList.toggle("error", isError);
+    }
+
+    function setCreateMode(enabled) {
+      createAccount = Boolean(enabled);
+      nameField.hidden = !createAccount;
+      fullName.required = createAccount;
+      password.autocomplete = createAccount ? "new-password" : "current-password";
+      submit.textContent = createAccount ? "Create account" : "Sign in";
+      modeToggle.textContent = createAccount ? "Sign in instead" : "Create an account";
+      modeLine.firstChild.textContent = createAccount
+        ? "Already have an account? "
+        : "New to Tulong Together? ";
+      setMessage("");
+    }
+
+    function showLogin(text = "", isError = false) {
+      gate.hidden = false;
+      app.hidden = true;
+      const currentUser = $("#authCurrentUser");
+      if (currentUser) currentUser.textContent = "";
+      if (text) setMessage(text, isError);
+    }
+
+    function showWebsite(user, profile) {
+      gate.hidden = true;
+      app.hidden = false;
+
+      const currentUser = $("#authCurrentUser");
+      if (currentUser) {
+        currentUser.textContent = profile.full_name || user.email || "Signed in";
+      }
+
+      // The database role decides access. No separate admin login is needed.
+      const isAdmin = profile.role === "admin";
+      const adminPanel = $("#adminDashboard");
+      const adminLink = $("#adminNavLink");
+      if (adminPanel) adminPanel.hidden = !isAdmin;
+      if (adminLink) adminLink.hidden = !isAdmin;
+    }
+
+    async function loadProfile(user) {
+      const { data, error } = await authClient
+        .from("profiles")
+        .select("full_name, role")
+        .eq("id", user.id)
+        .single();
+
+      if (error || !data) {
+        console.error("Tulong Together profile lookup failed:", error);
+        throw new Error(
+          "Your login worked, but your profile is missing or blocked. The site owner must run the profiles-table SQL and new-user trigger setup in Supabase, then sign in again."
+        );
+      }
+      if (!["user", "admin"].includes(data.role)) {
+        throw new Error("This account has no valid website role. Please contact the site owner.");
+      }
+      return data;
+    }
+
+    async function enterWebsite(user) {
+      const profile = await loadProfile(user);
+      showWebsite(user, profile);
+    }
+
+    modeToggle.addEventListener("click", () => setCreateMode(!createAccount));
+
+    const configured =
+      SUPABASE_URL.startsWith("https://") &&
+      !SUPABASE_URL.includes("YOUR_SUPABASE") &&
+      SUPABASE_ANON_KEY.length > 20 &&
+      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+
+    if (!window.supabase || !window.supabase.createClient) {
+      configNotice.textContent =
+        "The authentication library could not load. Check your internet connection and refresh the page.";
+      submit.disabled = true;
+      setMessage("Login is temporarily unavailable.", true);
+    } else if (!configured) {
+      submit.disabled = true;
+      setMessage("Login is not active yet. The site owner must connect Supabase.", true);
+    } else {
+      authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      configNotice.textContent =
+        "Secure sign-in is connected. Users and admins use this same form. New registrations receive the regular user role; the site owner assigns admin access separately.";
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        submit.disabled = true;
+        submit.textContent = "Please wait…";
+        setMessage("");
+
+        const email = $("#authEmail").value.trim().toLowerCase();
+        const pass = password.value;
+
+        try {
+          if (createAccount) {
+            const name = fullName.value.trim();
+            if (!name) {
+              throw new Error("Please enter your full name.");
+            }
+            if (pass.length < 8) {
+              throw new Error("Your password must be at least 8 characters long.");
+            }
+
+            const { data, error } = await authClient.auth.signUp({
+              email,
+              password: pass,
+              options: { data: { full_name: name } }
+            });
+            if (error) throw error;
+
+            if (data.user && !data.session) {
+              setMessage(
+                "Your account was created successfully. Check your email (including Spam), confirm your email address, then return and choose Sign in. If no email arrives, check Supabase Authentication > URL Configuration and email settings."
+              );
+            } else if (data.session && data.user) {
+              try {
+                await enterWebsite(data.user);
+              } catch (profileError) {
+                // Authentication succeeded; explain the separate profile setup issue.
+                setMessage(
+                  "Your account was created, but the website profile is not ready yet. Ask the site owner to run the profiles-table and new-user-trigger SQL shown in this file, then sign in again. Details: " + profileError.message,
+                  true
+                );
+              }
+            } else {
+              setMessage("Supabase did not return an account. Check the project URL/key and Supabase Auth settings, then try again.", true);
+            }
+          } else {
+            const { data, error } = await authClient.auth.signInWithPassword({
+              email,
+              password: pass
+            });
+            if (error) throw error;
+            await enterWebsite(data.user);
+          }
+        } catch (error) {
+          console.error("Tulong Together authentication error:", error);
+          let friendlyMessage = error.message || "Sign-in failed. Check your details and try again.";
+          const lowerMessage = String(friendlyMessage).toLowerCase();
+          if (lowerMessage.includes("user already registered") || lowerMessage.includes("already been registered")) {
+            friendlyMessage = "An account with this email already exists. Choose Sign in instead, or use password recovery in your Supabase project.";
+          } else if (lowerMessage.includes("password should be") || lowerMessage.includes("password")) {
+            friendlyMessage = "Please check your password. It must meet the minimum length and your Supabase password policy.";
+          } else if (lowerMessage.includes("rate limit") || lowerMessage.includes("email rate")) {
+            friendlyMessage = "Too many sign-up attempts or confirmation emails. Wait a while and try again.";
+          } else if (lowerMessage.includes("invalid api key") || lowerMessage.includes("apikey")) {
+            friendlyMessage = "Supabase rejected the project key. Check the Project URL and publishable/anon key in this HTML file.";
+          } else if (lowerMessage.includes("database error saving new user") || lowerMessage.includes("error saving new user") || lowerMessage.includes("trigger")) {
+            friendlyMessage = "Supabase could not finish creating the account because its database setup has an issue. In Supabase SQL Editor, run the complete profiles-table and new-user-trigger SQL from this file. Then try again.";
+          } else if (lowerMessage.includes("failed to fetch") || lowerMessage.includes("network")) {
+            friendlyMessage = "Could not reach Supabase. Check the Project URL, internet connection, and Supabase project status.";
+          }
+          setMessage(friendlyMessage, true);
+          // Do not let a cleanup failure hide the original sign-up/sign-in error.
+          try {
+            if (authClient) {
+              const sessionResult = await authClient.auth.getSession();
+              if (sessionResult.data.session) await authClient.auth.signOut();
+            }
+          } catch (cleanupError) {
+            console.warn("Could not clear the incomplete auth session:", cleanupError);
+          }
+        } finally {
+          submit.disabled = false;
+          submit.textContent = createAccount ? "Create account" : "Sign in";
+        }
+      });
+
+      $("#logoutButton").addEventListener("click", async () => {
+        const { error } = await authClient.auth.signOut();
+        if (error) {
+          setMessage(error.message, true);
+          return;
+        }
+        showLogin("You have signed out.");
+      });
+
+      authClient.auth.getSession().then(async ({ data, error }) => {
+        if (error) {
+          showLogin("Could not restore your login session. Please sign in again.", true);
+          return;
+        }
+        if (data.session && data.session.user) {
+          try {
+            await enterWebsite(data.session.user);
+          } catch (profileError) {
+            await authClient.auth.signOut();
+            showLogin(profileError.message, true);
+          }
+        }
+      });
+
+      authClient.auth.onAuthStateChange(event => {
+        if (event === "SIGNED_OUT") showLogin("You have signed out.");
+      });
+    }
+
+    setCreateMode(false);
+    showLogin();
+  })();
+  </script>
+
+</body>
+</html>
