@@ -474,11 +474,28 @@ body{font-size:18px;line-height:1.7}
       const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
       const showMsg = (selector,msg,error=false)=>{const el=$(selector);if(el){el.textContent=msg;el.style.color=error?"#963e35":"var(--green)";}};
       async function renderImpact(rows){const drives=rows.length;const people=rows.reduce((n,r)=>n+Number(r.donation_requests?.people_count||0),0);const today=new Date();today.setHours(0,0,0,0);const upcoming=rows.filter(r=>r.event_date&&new Date(r.event_date+"T00:00:00")>=today).length;$("#impactDrives").textContent=String(drives);$("#impactPeople").textContent=people.toLocaleString();$("#impactUpcoming").textContent=String(upcoming);$("#impactUpdated").textContent="Live totals from approved, publicly listed activities. Beneficiary figures are estimates submitted with each offer.";}
+      let feedbackSchedules=[];
+      async function renderFeedbackEvents(rows){
+        const today=new Date();today.setHours(0,0,0,0);
+        feedbackSchedules=(rows||[]).filter(r=>r.event_date&&new Date(r.event_date+"T00:00:00")<today);
+        const select=$("#feedbackSchedule");
+        if(select)select.innerHTML=feedbackSchedules.length?'<option value="">Choose a past donation drive</option>'+feedbackSchedules.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.title)+' · '+esc(r.event_date)+'</option>').join(""):'<option value="">No completed drives yet</option>';
+        if(!feedbackSchedules.length){$("#feedbackList").innerHTML='<p class="empty-state">There are no past donation drives to review yet. Feedback will appear here after an activity has passed.</p>';return;}
+        await renderFeedbackComments(select?.value||"");
+      }
+      async function renderFeedbackComments(scheduleId){
+        const host=$("#feedbackList");if(!host)return;
+        if(!scheduleId){host.innerHTML='<p class="empty-state">Choose a past donation drive to read its comments.</p>';return;}
+        const {data,error}=await authClient.from("community_feedback").select("display_name,rating,comment,created_at").eq("schedule_id",scheduleId).order("created_at",{ascending:false});
+        if(error){host.innerHTML='<p class="empty-state">Feedback is not connected yet. The site administrator needs to run the feedback table setup SQL.</p>';return;}
+        host.innerHTML=data?.length?data.map(r=>'<article class="feedback-entry"><strong>'+esc(r.display_name||"Community member")+'</strong><div class="feedback-rating" aria-label="'+esc(r.rating)+' out of 5">'+("★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0))))+("☆".repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0))))+'</div><p>'+esc(r.comment)+'</p><span class="feedback-meta">'+esc(new Date(r.created_at).toLocaleDateString())+'</span></article>').join(""):'<p class="empty-state">No comments yet for this activity. You can be the first to share feedback.</p>';
+      }
       async function renderSchedule(){
         const host=$("#scheduleList"); if(!host)return;
         const {data,error}=await authClient.from("public_schedules").select("*, donation_requests(people_count)").order("event_date",{ascending:true});
         if(error){host.innerHTML='<p class="empty-state">Schedule temporarily unavailable. Please refresh later.</p>';$("#impactUpdated").textContent="Community totals are temporarily unavailable.";return;}
         await renderImpact(data||[]);
+        await renderFeedbackEvents(data||[]);
         host.innerHTML=data?.length?data.map(r=>'<article class="schedule-item"><span class="schedule-date">'+esc(r.event_date)+'</span><div><h3>'+esc(r.title)+'</h3><p>'+esc(r.event_time||"Time TBA")+' · '+esc(r.location)+'</p>'+(r.details?'<details class="event-details"><summary>View details</summary><p>'+esc(r.details)+'</p></details>':'')+(r.donation_requests?.people_count?'<p class="schedule-beneficiaries">Can benefit: '+esc(r.donation_requests.people_count)+' people</p>':'')+'</div></article>').join(""):'<article class="schedule-item"><span class="schedule-date">COMING SOON</span><div><h3>Community schedule</h3><p>Confirmed donation activities will be posted here.</p></div></article>';
       }
       async function renderMyRequests(user){
@@ -524,6 +541,22 @@ body{font-size:18px;line-height:1.7}
         });
         $("#donationForm input[name=email]")?.setAttribute("value",user.email||"");
         renderSchedule();renderMyRequests(user);
+        const feedbackForm=$("#feedbackForm");
+        $("#feedbackSchedule")?.addEventListener("change",ev=>renderFeedbackComments(ev.target.value));
+        if(feedbackForm){
+          const note=$("#feedbackSignInNote");if(note)note.textContent="Your account name and comment will be visible to the community.";
+          feedbackForm.addEventListener("submit",async ev=>{
+            ev.preventDefault();if(!feedbackForm.reportValidity())return;
+            const fd=new FormData(feedbackForm),scheduleId=String(fd.get("schedule_id")||"");
+            if(!feedbackSchedules.some(r=>String(r.id)===scheduleId)){showMsg("#feedbackMessage","Please choose a completed donation drive.",true);return;}
+            const button=$("#feedbackSubmit");if(button)button.disabled=true;
+            const displayName=String(user.user_metadata?.full_name||user.email?.split("@")[0]||"Community member").slice(0,80);
+            const {error}=await authClient.from("community_feedback").insert({schedule_id:scheduleId,user_id:user.id,display_name:displayName,rating:Number(fd.get("rating")),comment:String(fd.get("comment")||"").trim()});
+            if(error)showMsg("#feedbackMessage","Could not post feedback. Please check that the feedback table setup has been completed.",true);
+            else{feedbackForm.reset();showMsg("#feedbackMessage","Thank you! Your feedback has been posted.");await renderFeedbackComments(scheduleId);}
+            if(button)button.disabled=false;
+          });
+        }
         if(role==="admin"){
           adminRefresh();
           $("#donationRecords")?.addEventListener("click",ev=>{const b=ev.target.closest("button[data-action]");if(b)updateRequest(b.dataset.id,b.dataset.action);});
