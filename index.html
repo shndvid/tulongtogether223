@@ -227,7 +227,7 @@ where id = (
         <article class="donation-card"><div class="card-icon">🧼</div><h3>Daily essentials</h3><p>Unused hygiene supplies and household necessities.</p></article>
       </div>
       <div class="form-panel">
-        <div><p class="eyebrow">DONATION OFFER FORM</p><h3>Let’s make your donation count.</h3><p class="muted">Submit an offer for the center to review. This demo stores entries only in this browser.</p></div>
+        <div><p class="eyebrow">DONATION OFFER FORM</p><h3>Let’s make your donation count.</h3><p class="muted">Submit an offer for the center to review. Your request will be saved securely and shared with the admin team.</p></div>
         <form id="donationForm">
           <div class="form-grid">
             <label>Your name<input name="donorName" autocomplete="name" required maxlength="100"></label>
@@ -431,7 +431,7 @@ where id = (
     } else {
       authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       configNotice.textContent =
-        "Secure authentication connected. Regular accounts submit requests; approved admin accounts manage the inbox and schedules.";
+        "Secure authentication connected. Run the database SQL below once before using request submissions and admin tools.";
       let adminLoginMode = false;
       $("#adminModeToggle")?.addEventListener("click", () => {
         adminLoginMode = !adminLoginMode;
@@ -571,7 +571,7 @@ where id = (
           } else if (lowerMessage.includes("failed to fetch") || lowerMessage.includes("network")) {
             friendlyMessage = "Could not reach Supabase. Check the Project URL, internet connection, and Supabase project status.";
           }
-          setMessage(friendlyMessage, true);
+          showLogin(friendlyMessage, true);
           // Do not let a cleanup failure hide the original sign-up/sign-in error.
           try {
             if (authClient) {
@@ -603,8 +603,7 @@ where id = (
         }
         if (data.session && data.session.user) {
           try {
-            const profile = await enterWebsite(data.session.user);
-            if (profile) bindDataUi(data.session.user, profile.role);
+            await enterWebsite(data.session.user);
           } catch (profileError) {
             await authClient.auth.signOut();
             showLogin(profileError.message, true);
