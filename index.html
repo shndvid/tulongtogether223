@@ -136,6 +136,17 @@ body{font-size:18px;line-height:1.7}
 .request-accordion>#myRequests{padding:0 27px 24px}
 @media(max-width:680px){.request-accordion>summary{padding:19px}.request-accordion>#myRequests{padding:0 19px 20px}.request-accordion-copy h3{font-size:23px}}
 
+
+/* Each submitted request can be opened like the public View details control */
+.my-request-record{padding:0;overflow:hidden}
+.my-request-details>summary{list-style:none;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px 15px;cursor:pointer;color:var(--green);font-weight:700}
+.my-request-details>summary::-webkit-details-marker{display:none}
+.my-request-details>summary:before{content:"";width:8px;height:8px;flex:0 0 8px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg);transition:transform .18s ease}
+.my-request-details[open]>summary:before{transform:rotate(45deg)}
+.my-request-details>summary small{font-size:13px;font-weight:500;color:var(--muted);margin-left:auto}
+.my-request-content{padding:0 15px 12px;border-top:1px solid var(--line)}
+.my-request-content p{margin:9px 0;font-size:14px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -515,7 +526,7 @@ body{font-size:18px;line-height:1.7}
         const host=$("#myRequests");if(!host)return;
         const {data,error}=await authClient.from("donation_requests").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
         if(error){host.innerHTML='<p class="empty-state">Unable to load requests. Database setup may be incomplete.</p>';return;}
-        host.innerHTML=data?.length?data.map(r=>'<article class="admin-record"><strong>'+esc(r.categories.join(", "))+'</strong><p>'+esc(r.items)+'</p><p>Estimated people who can benefit: <b>'+esc(r.people_count||"Not provided")+'</b></p><p>Status: <b>'+esc(r.status)+'</b></p><p>Schedule: '+esc(r.confirmed_date||r.preferred_date||"Not set")+' '+esc(r.confirmed_time||r.preferred_time||"")+'</p>'+(r.admin_note?'<p>Admin note: '+esc(r.admin_note)+'</p>':'')+'</article>').join(""):'<p class="empty-state">No requests submitted yet.</p>';
+        host.innerHTML=data?.length?data.map(r=>'<article class="admin-record my-request-record"><details class="my-request-details"><summary><span>Review your request</span><small>'+esc(r.categories.join(", "))+' · '+esc(r.status)+'</small></summary><div class="my-request-content"><p>'+esc(r.items)+'</p><p>Estimated people who can benefit: <b>'+esc(r.people_count||"Not provided")+'</b></p><p>Status: <b>'+esc(r.status)+'</b></p><p>Schedule: '+esc(r.confirmed_date||r.preferred_date||"Not set")+' '+esc(r.confirmed_time||r.preferred_time||"")+'</p>'+(r.admin_note?'<p>Admin note: '+esc(r.admin_note)+'</p>':'')+'</div></details></article>').join(""):'<p class="empty-state">No requests submitted yet.</p>';
       }
       async function adminRefresh(){
         const list=$("#donationRecords"),stats=$("#adminStats"),sched=$("#adminScheduleRecords");if(!list)return;
