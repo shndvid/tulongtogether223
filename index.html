@@ -30,7 +30,7 @@
 .auth-message{min-height:20px;margin:12px 0 0;font-size:12px;color:var(--green)}
 .auth-message.error{color:#963e35}
 .auth-mode-line,.auth-admin-hint{font-size:12px;text-align:center;color:var(--muted);margin:18px 0 0}
-.auth-mode-line button{border:0;padding:0;background:transparent;color:var(--green);font:700 12px 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.auth-mode-line button{position:relative;z-index:2;display:inline-block;border:0;padding:8px 4px;margin:-8px -4px;background:transparent;color:var(--green);font:700 12px 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 .auth-admin-hint{padding:10px;background:var(--green-soft);border-radius:7px}
 .auth-config-notice{margin-top:20px;padding:12px 13px;border:1px solid #ead7a7;border-radius:8px;background:#fff5df;color:#6b521f;font-size:11px;line-height:1.55}
 .auth-security-note{margin:12px 0 0;text-align:center;color:#849087;font-size:10px}
@@ -251,6 +251,7 @@
     if (year) year.textContent = String(new Date().getFullYear());
 
     let createAccount = false;
+    let adminLoginMode = false;
     let authClient = null;
 
     function setMessage(text, isError = false) {
@@ -363,7 +364,6 @@
         await renderSchedule();
         $("#donationForm")?.addEventListener("submit",ev=>{ev.preventDefault();showLogin("Please sign in or create an account to submit a donation request.");});
       });
-      let adminLoginMode = false;
       $("#adminModeToggle")?.addEventListener("click", () => {
         adminLoginMode = !adminLoginMode;
         if (adminLoginMode) setCreateMode(false);
