@@ -577,9 +577,8 @@
         }
       });
 
-      authClient.auth.onAuthStateChange(event => {
-        if (event === "SIGNED_OUT") showLogin("You have signed out.");
-      });
+      // Sign-out messages are handled by the explicit sign-out buttons.
+      // Do not overwrite sign-in/profile errors when an incomplete session is cleared.
     }
 
     setCreateMode(false);
