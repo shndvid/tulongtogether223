@@ -73,6 +73,7 @@
       </form>
 
       <p id="authModeLine" class="auth-mode-line">New to Tulong Together? <button id="authModeToggle" type="button">Create an account</button></p>
+      <button id="visitorButton" type="button" class="button light" style="width:100%;margin-top:12px">Browse as a visitor</button>
       <p class="auth-admin-hint">Regular user sign-in · <button type="button" id="adminModeToggle" style="border:0;background:transparent;color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer">Admin sign in</button></p>
 
       <div id="authConfigNotice" class="auth-config-notice">
@@ -432,6 +433,15 @@ where id = (
       authClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       configNotice.textContent =
         "Secure authentication connected. Run the database SQL below once before using request submissions and admin tools.";
+      $("#visitorButton")?.addEventListener("click", async () => {
+        gate.hidden=true; app.hidden=false;
+        const userbar=$("#authCurrentUser");if(userbar)userbar.textContent="Visitor";
+        const logout=$("#logoutButton");if(logout)logout.textContent="Sign in";
+        const adminPanel=$("#adminDashboard");if(adminPanel)adminPanel.hidden=true;
+        const adminLink=$("#adminNavLink");if(adminLink)adminLink.hidden=true;
+        await renderSchedule();
+        $("#donationForm")?.addEventListener("submit",ev=>{ev.preventDefault();showLogin("Please sign in or create an account to submit a donation request.");});
+      });
       let adminLoginMode = false;
       $("#adminModeToggle")?.addEventListener("click", () => {
         adminLoginMode = !adminLoginMode;
