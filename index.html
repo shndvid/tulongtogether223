@@ -253,6 +253,7 @@
     let createAccount = false;
     let adminLoginMode = false;
     let authClient = null;
+    let bindDataUi = null;
 
     function setMessage(text, isError = false) {
       message.textContent = text;
@@ -410,7 +411,7 @@
         } else {await authClient.from("public_schedules").delete().eq("request_id",id);}
         await adminRefresh();await renderSchedule();
       }
-      function bindDataUi(user,role){
+      bindDataUi = function(user,role){
         const donation=$("#donationForm");
         donation?.addEventListener("submit",async ev=>{
           ev.preventDefault();if(!donation.reportValidity())return;
@@ -429,7 +430,7 @@
           $("#adminScheduleRecords")?.addEventListener("click",async ev=>{const b=ev.target.closest("button[data-delete-schedule]");if(b){const {error}=await authClient.from("public_schedules").delete().eq("id",b.dataset.deleteSchedule);if(error)alert(error.message);await adminRefresh();await renderSchedule();}});
           $("#scheduleForm")?.addEventListener("submit",async ev=>{ev.preventDefault();if(!ev.currentTarget.reportValidity())return;const f=new FormData(ev.currentTarget);const {error}=await authClient.from("public_schedules").insert({title:f.get("title"),event_date:f.get("date"),location:f.get("location"),details:f.get("details")||null});if(error){showMsg("#adminNotice",error.message,true);return;}ev.currentTarget.reset();showMsg("#adminNotice","Schedule published to the public website.");await adminRefresh();await renderSchedule();});
         }
-      }
+      };
 
 
       $("#resendConfirmation")?.addEventListener("click", async () => {
